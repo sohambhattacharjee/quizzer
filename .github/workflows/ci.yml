@@ -37,23 +37,6 @@ jobs:
           node-version: ${{ matrix.node }}
           cache: npm
           cache-dependency-path: ${{ matrix.package }}/package-lock.json
-      - name: Prepare maintained SDK lockfile
-        if: matrix.package == 'server'
-        run: |
-          npm uninstall @google/generative-ai --package-lock-only --ignore-scripts
-          npm install @google/genai@3.7.0 --save-exact --package-lock-only --ignore-scripts
-      - name: Export public package metadata for review
-        if: matrix.package == 'server' && matrix.node == '24'
-        run: |
-          node - <<'NODE'
-          const fs = require('node:fs');
-          for (const file of ['package.json', 'package-lock.json']) {
-            const data = fs.readFileSync(file).toString('base64');
-            for (let i = 0; i < data.length; i += 2000) {
-              console.log('PUBLIC_PACKAGE ' + file + ' ' + data.slice(i, i + 2000));
-            }
-          }
-          NODE
       - name: Install locked dependencies
         run: npm ci
       - name: Lint
