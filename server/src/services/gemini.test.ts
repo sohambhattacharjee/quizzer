@@ -42,7 +42,7 @@ describe('Gemini Service', () => {
     generateContentMock().mockResolvedValue({
       response: { text: () => '{"title":"Incomplete"}' },
     });
-    await expect(generateQuiz('synthetic content')).rejects.toThrow();
+    await expect(generateQuiz('synthetic content')).rejects.toThrow('Invalid quiz: sections');
   });
 
   it('rejects an answer key that does not match the choices', async () => {
@@ -54,7 +54,7 @@ describe('Gemini Service', () => {
         }] }],
       }) },
     });
-    await expect(generateQuiz('synthetic content')).rejects.toThrow();
+    await expect(generateQuiz('synthetic content')).rejects.toThrow('sections[0].questions[0].answer');
   });
 
   it('rejects malformed JSON', async () => {
