@@ -1,3 +1,4 @@
+import { parseQuiz } from '../domain/quiz';
 import { GoogleGenerativeAI } from '@google/generative-ai';
 import { GEMINI_API_KEY } from '../config/secrets';
 import { DEFAULT_SYSTEM_PROMPT } from '../config/defaultPrompt';
@@ -37,7 +38,7 @@ ${content}
     console.log('Gemini cleaned response:', cleanedText.substring(0, 200) + '...');
 
     try {
-      return JSON.parse(cleanedText);
+      return parseQuiz(JSON.parse(cleanedText));
     } catch (parseError) {
       console.error('JSON Parse Error:', parseError);
       console.error('Failed Text Content:', text);
